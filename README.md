@@ -29,7 +29,9 @@ database.
 
 ## Setup
 
-1. Copy the example config and fill in your environment values:   ```powershell
+1. Copy the example config and fill in your environment values:
+
+   ```powershell
    Copy-Item .\Config.example.psd1 .\Config.psd1
    ```
 
@@ -45,7 +47,8 @@ database.
    | `TargetDatabase`  | Target database name                                    |
    | `TargetUser`      | Target SQL login                                        |
    | `TargetPassword`  | Target SQL password                                     |
-   | `BackupFolder`    | Where generated `.sql` scripts are written              |   | `ApplicationPath` | Working folder for reports, logs, and the dacpac        |
+   | `BackupFolder`    | Where generated `.sql` scripts are written              |
+   | `ApplicationPath` | Working folder for reports, logs, and the dacpac        |
    | `SqlPackagePath`  | Full path to `SqlPackage.exe`                           |
 
 > **Tip:** You can keep multiple environment configs (e.g. `Config-Test.psd1`)
@@ -53,17 +56,45 @@ database.
 
 ## Usage
 
-Run the script from the workspace folder:
+Follow these steps to run the export:
 
-```powershell
-.\SchemaCompareExportScripts.ps1
-```
+1. **Open PowerShell** and change to the workspace folder:
+
+   ```powershell
+   cd "C:\Schema Compare"
+   ```
+
+2. **Allow script execution** for the current session if scripts are blocked
+   on your machine (this only affects the current window):
+
+   ```powershell
+   Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+   ```
+
+3. **Make sure `Config.psd1` exists** and points at the correct source/target
+   databases (see [Setup](#setup)). To run against a different environment,
+   copy the matching config over first, e.g.:
+
+   ```powershell
+   Copy-Item .\Config-Test.psd1 .\Config.psd1 -Force
+   ```
+
+4. **Run the script:**
+
+   ```powershell
+   .\SchemaCompareExportScripts.ps1
+   ```
 
 On success you'll see:
 
 ```
 Script executed successfully. Details logged to: <ApplicationPath>\logs\SchemaCompareExport_<timestamp>.log
 ```
+
+5. **Review the results:**
+   - Generated `.sql` scripts are in the configured `BackupFolder`.
+   - The full run log is in `<ApplicationPath>\logs\`.
+   - The raw compare report is in `<ApplicationPath>\reports\`.
 
 ## Output layout
 
